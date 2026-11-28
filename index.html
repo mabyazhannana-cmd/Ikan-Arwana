@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PHANTOM ARCHIVE // ABYAZ</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Roboto+Condensed:wght@400;700;900&display=swap" rel="stylesheet">
+
+<style>
+/* ===== PERSONA 5 // OVER THE TOP ===== */
+/* Put a Persona-style font file in a "fonts" folder next to this page
+   and name it persona5.ttf (or persona5.woff2). If it is missing,
+   the page falls back to Bebas Neue automatically. */
+@font-face{
+  font-family:'Persona5';
+  src:url('fonts/persona5.woff2') format('woff2'),url('fonts/persona5.ttf') format('truetype');
+  font-display:swap;
+}
+:root{
+  --red:#ed0033; --dark-red:#a80024; --black:#0b0b0b; --panel:#161616;
+  --cream:#f5f2e9; --gray:#bcbcbc;
+  --d:'Persona5','Anton','Bebas Neue',Impact,'Arial Narrow Bold',sans-serif;
+  --star:polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:hidden;max-width:100%}
+body{
+  background-color:var(--black);
+  background-image:linear-gradient(115deg,transparent 0 62%,rgba(237,0,51,.12) 62% 65%,transparent 65%);
+  color:var(--cream);
+  font-family:'Roboto Condensed',Arial,sans-serif;
+  overflow-x:hidden;position:relative;max-width:100%;
+}
+::selection{background:var(--red);color:#fff}
+::-webkit-scrollbar{width:12px}
+::-webkit-scrollbar-track{background:#000}
+::-webkit-scrollbar-thumb{background:var(--red);border:2px solid #000}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+
+/* halftone + spinning star */
+body::before{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background-image:radial-gradient(rgba(237,0,51,.28) 1.5px,transparent 1.6px);
+  background-size:16px 16px;
+}
+body::after{
+  content:"";position:fixed;top:50%;left:50%;width:100vmin;height:100vmin;
+  margin:-50vmin 0 0 -50vmin;background:var(--red);opacity:.09;
+  clip-path:var(--star);z-index:-1;pointer-events:none;animation:spin 80s linear infinite;
+}
+
+/* ===== NAV ===== */
+nav{
+  background:#000;border-bottom:6px solid var(--red);padding:14px 6%;
+  display:flex;justify-content:space-between;align-items:center;gap:12px;
+  position:relative;z-index:5;
+}
+.logo{
+  display:inline-block;background:#fff;color:#000;font-family:var(--d);
+  font-size:30px;letter-spacing:2px;text-decoration:none;padding:0 16px;
+  transform:skew(-12deg);box-shadow:5px 5px 0 var(--red);
+}
+.logo span{color:var(--red)}
+.nav-links{display:flex;gap:14px}
+.nav-links a{
+  display:inline-block;color:#fff;text-decoration:none;font-family:var(--d);
+  font-size:21px;letter-spacing:2px;padding:2px 16px;transform:skew(-12deg);
+  transition:transform .15s,background .15s,box-shadow .15s;
+}
+.nav-links a:hover{background:var(--red);transform:skew(-12deg) translateY(-3px);box-shadow:5px 5px 0 #fff}
+
+/* ===== TICKER ===== */
+.ticker{background:var(--red);color:#000;overflow:hidden;white-space:nowrap;border-bottom:5px solid #000;position:relative;z-index:4}
+.ticker-track{display:flex;width:max-content;animation:ticker 40s linear infinite}
+.ticker span{font-family:var(--d);font-size:24px;letter-spacing:4px;white-space:pre;padding:2px 0}
+
+/* ===== HERO ===== */
+.hero{
+  min-height:580px;padding:80px 8% 160px;position:relative;overflow:hidden;
+  display:flex;align-items:center;
+  background-color:var(--red);
+  background-image:repeating-linear-gradient(115deg,rgba(0,0,0,.15) 0 16px,transparent 16px 46px);
+  clip-path:polygon(0 0,100% 0,100% 86%,82% 98%,66% 88%,38% 100%,16% 90%,0 98%);
+}
+.hero::after{
+  content:"";position:absolute;top:0;right:-12%;width:38%;height:100%;
+  background:#000;transform:skewX(-22deg);z-index:0;
+}
+.hero::before{
+  content:"P5";position:absolute;right:-10px;bottom:-40px;z-index:1;
+  font-family:var(--d);font-size:clamp(240px,52vw,440px);line-height:1;
+  color:rgba(255,255,255,.12);transform:rotate(-12deg);
+}
+.hero-content{position:relative;z-index:2;max-width:780px}
+.hero-label{
+  display:inline-block;background:#000;color:#fff;padding:4px 18px;
+  font-family:var(--d);font-size:22px;letter-spacing:4px;
+  transform:skew(-12deg) rotate(-2deg);margin-bottom:28px;box-shadow:5px 5px 0 #fff;
+}
+.hero h1{
+  font-family:var(--d);font-weight:400;text-transform:uppercase;
+  font-size:clamp(70px,17vw,170px);line-height:.84;letter-spacing:-1px;color:#fff;
+  -webkit-text-stroke:3px #000;paint-order:stroke fill;
+  text-shadow:6px 6px 0 #000,12px 12px 0 rgba(0,0,0,.35);
+  transform:rotate(-4deg);transform-origin:left bottom;
+  animation:slam .6s .85s cubic-bezier(.2,1.5,.4,1) both,shake 5s 2.6s infinite;
+}
+.hero h1 span{
+  display:inline-block;background:#000;color:#fff;-webkit-text-stroke:0;
+  text-shadow:5px 5px 0 var(--dark-red);padding:0 .14em;margin-top:.1em;
+  transform:skew(-8deg);box-shadow:8px 8px 0 #fff;
+}
+.hero p{
+  font-size:20px;font-weight:700;margin-top:34px;max-width:520px;line-height:1.5;
+  background:#000;color:#fff;padding:16px 22px;border-left:10px solid #fff;
+  transform:skew(-5deg);box-shadow:8px 8px 0 rgba(255,255,255,.9);
+}
+.hero-stamp{
+  position:absolute;right:8%;bottom:120px;z-index:3;background:#000;color:#fff;
+  border:5px solid #fff;padding:12px 26px;font-family:var(--d);font-size:36px;letter-spacing:2px;
+  transform:rotate(-9deg);box-shadow:8px 8px 0 var(--dark-red);
+  animation:stamp .5s 1.3s cubic-bezier(.2,1.6,.4,1) both;
+}
+
+/* ===== GENERAL ===== */
+.container{width:88%;max-width:1100px;margin:auto}
+section{margin:110px 0}
+
+.section-heading{
+  position:relative;isolation:isolate;display:flex;align-items:center;flex-wrap:wrap;gap:18px;
+  width:fit-content;max-width:100%;margin:0 0 24px -6px;padding:12px 28px 12px 12px;
+  background:#000;border:3px solid #fff;transform:rotate(-1.5deg);
+}
+.section-heading::after{content:"";position:absolute;inset:12px -14px -12px 14px;background:var(--red);z-index:-1}
+.section-number{
+  background:var(--red);color:#fff;padding:2px 20px;font-family:var(--d);font-size:44px;line-height:1.1;
+  transform:skew(-12deg) rotate(-3deg);box-shadow:4px 4px 0 #fff;
+}
+.section-heading h2{
+  font-family:var(--d);font-weight:400;font-size:clamp(38px,8vw,64px);text-transform:uppercase;line-height:1;
+  text-shadow:4px 4px 0 var(--red);
+}
+.section-description{
+  color:var(--gray);font-size:19px;margin-bottom:38px;padding-left:16px;border-left:6px solid var(--red);max-width:640px;
+}
+
+/* ===== PROFILE ===== */
+.profile-box{
+  background:var(--cream);color:#111;padding:40px;position:relative;
+  display:flex;align-items:center;gap:38px;
+  border-left:14px solid var(--red);box-shadow:12px 12px 0 var(--red);transform:rotate(-.7deg);
+}
+.profile-box::before{
+  content:"CONFIDENTIAL";position:absolute;top:14px;right:16px;color:var(--red);
+  font-family:var(--d);font-size:30px;letter-spacing:4px;line-height:1.2;padding:0 10px;
+  border:3px solid var(--red);transform:rotate(7deg);opacity:.9;
+}
+.profile-box::after{
+  content:"";position:absolute;left:-30px;top:-34px;width:74px;height:74px;
+  background:var(--red);clip-path:var(--star);transform:rotate(-14deg);
+}
+.profile-image{
+  width:210px;height:250px;object-fit:cover;flex-shrink:0;
+  border:7px solid #000;box-shadow:10px 10px 0 var(--red);transform:rotate(2deg);
+}
+.profile-info h3{
+  font-family:var(--d);font-weight:400;font-size:46px;line-height:1;color:var(--red);
+  text-shadow:2px 2px 0 #000;margin-bottom:15px;
+}
+.profile-info p{font-size:18px;line-height:1.7}
+.profile-tag{
+  display:inline-block;background:#000;color:#fff;padding:7px 16px;margin-top:20px;
+  font-size:13px;font-weight:900;letter-spacing:3px;transform:skew(-12deg);box-shadow:4px 4px 0 var(--red);
+}
+
+/* ===== SKILLS ===== */
+.skills-grid{display:grid;grid-template-columns:1fr 1fr;gap:38px 28px}
+.skill-card{
+  background:#000;border:3px solid #fff;padding:26px;position:relative;
+  box-shadow:8px 8px 0 var(--red);transition:transform .18s,box-shadow .18s;
+}
+.skill-card:nth-child(odd){transform:rotate(-1deg)}
+.skill-card:nth-child(even){transform:rotate(1deg)}
+.skill-card:hover{transform:rotate(0) translateY(-6px);box-shadow:14px 14px 0 var(--red)}
+.skill-card::after{
+  content:"";position:absolute;top:0;right:0;width:56px;height:56px;background:var(--red);
+  clip-path:polygon(0 0,100% 0,100% 100%);
+}
+.skill-card h3{font-family:var(--d);font-weight:400;font-size:36px;margin:14px 0 8px;text-shadow:3px 3px 0 var(--red)}
+.skill-card p{font-size:16px;line-height:1.5;margin-bottom:22px;color:var(--gray)}
+.skill-index{
+  display:inline-block;background:var(--red);color:#fff;padding:3px 14px;font-family:var(--d);
+  font-size:18px;letter-spacing:3px;transform:skew(-12deg);box-shadow:3px 3px 0 #fff;
+}
+.progress{width:100%;height:22px;background:#222;border:3px solid #fff;transform:skew(-20deg);overflow:hidden}
+.progress-fill{
+  height:100%;transform-origin:left;
+  background:repeating-linear-gradient(115deg,var(--red) 0 10px,var(--dark-red) 10px 18px);
+  animation:grow 1.2s cubic-bezier(.2,.8,.2,1) both;
+}
+.skill-percent{text-align:right;font-family:var(--d);font-size:28px;letter-spacing:2px;margin-top:10px;color:#fff}
+
+/* ===== PROJECTS ===== */
+.projects-grid{display:grid;grid-template-columns:1fr 1fr;gap:42px 30px}
+.project-card{
+  min-height:330px;background:#000;border:3px solid #fff;padding:28px;position:relative;overflow:hidden;
+  box-shadow:8px 8px 0 var(--red);transition:transform .18s,box-shadow .18s,background .18s;
+}
+.project-card:nth-child(odd){transform:rotate(-1deg)}
+.project-card:nth-child(even){transform:rotate(1deg)}
+.project-card::after{
+  content:"";position:absolute;width:130px;height:130px;background:var(--red);
+  top:-65px;right:-65px;transform:rotate(45deg);transition:.18s;
+}
+.project-card:hover{
+  background:var(--red);transform:rotate(0) translateY(-8px) scale(1.02);
+  box-shadow:14px 14px 0 #000,14px 14px 0 3px #fff;animation:jolt .35s;
+}
+.project-card:hover::after{background:#000}
+.project-number{
+  font-family:var(--d);font-size:96px;line-height:1;color:transparent;-webkit-text-stroke:2px var(--red);
+}
+.project-card:hover .project-number{-webkit-text-stroke-color:#000}
+.project-category{
+  display:inline-block;background:var(--red);color:#fff;font-size:12px;font-weight:900;letter-spacing:3px;
+  padding:3px 12px;margin-top:10px;transform:skew(-12deg);
+}
+.project-card:hover .project-category{background:#000}
+.project-card h3{font-family:var(--d);font-weight:400;font-size:42px;margin:10px 0;line-height:1}
+.project-card p{color:#cfcfcf;line-height:1.6;margin-bottom:26px}
+.project-card:hover p{color:#fff}
+.project-button{
+  display:inline-block;background:var(--red);color:#fff;text-decoration:none;font-family:var(--d);
+  font-size:22px;letter-spacing:2px;padding:6px 22px;transform:skew(-10deg);box-shadow:4px 4px 0 #fff;
+  transition:.15s;
+}
+.project-button:hover{background:#fff;color:#000;box-shadow:4px 4px 0 #000}
+.project-card:hover .project-button{background:#000;color:#fff}
+.project-card:hover .project-button:hover{background:#fff;color:#000}
+
+/* ===== MOTTO ===== */
+.motto{
+  position:relative;background-color:var(--red);
+  background-image:repeating-linear-gradient(115deg,rgba(0,0,0,.18) 0 14px,transparent 14px 40px);
+  color:#fff;padding:70px 30px;text-align:center;border:6px solid #fff;
+  transform:skew(-3deg) rotate(-1deg);box-shadow:14px 14px 0 #000;
+}
+.motto::before{
+  content:"";position:absolute;left:-26px;top:-36px;width:84px;height:84px;background:#fff;
+  clip-path:var(--star);animation:spin 12s linear infinite;
+}
+.motto h2{
+  font-family:var(--d);font-weight:400;font-size:clamp(42px,9vw,88px);line-height:.95;
+  -webkit-text-stroke:2px #000;paint-order:stroke fill;text-shadow:5px 5px 0 #000;
+}
+.motto p{
+  display:inline-block;margin-top:26px;font-size:19px;font-weight:700;background:#000;padding:12px 22px;
+}
+
+/* ===== CONTACT ===== */
+.contact-box{
+  background:var(--cream);color:#111;padding:70px 25px 56px;text-align:center;
+  border-top:12px solid var(--red);clip-path:polygon(0 0,100% 4%,100% 100%,0 100%);
+}
+.contact-box h2{
+  font-family:var(--d);font-weight:400;font-size:clamp(44px,10vw,84px);line-height:1;
+  color:var(--red);text-shadow:4px 4px 0 #000;
+}
+.contact-box p{margin:14px auto 30px;max-width:550px;font-size:19px;font-weight:700}
+.contact-links{display:flex;justify-content:center;flex-wrap:wrap;gap:18px}
+.contact-links a{
+  background:#000;color:#fff;font-family:var(--d);font-size:26px;letter-spacing:2px;
+  padding:10px 30px;text-decoration:none;transform:skew(-12deg);box-shadow:6px 6px 0 var(--red);
+  transition:.15s;
+}
+.contact-links a:hover{background:var(--red);box-shadow:6px 6px 0 #000;transform:skew(-12deg) translate(-3px,-3px)}
+
+/* ===== FOOTER ===== */
+footer{
+  background-color:#000;background-image:radial-gradient(rgba(237,0,51,.4) 1.5px,transparent 1.6px);
+  background-size:14px 14px;padding:40px 15px 44px;text-align:center;border-top:8px solid var(--red);
+}
+.footer-title{font-family:var(--d);font-size:34px;letter-spacing:4px;text-shadow:3px 3px 0 var(--red)}
+footer p{color:#aaa;font-size:14px;margin-top:7px}
+
+
+/* ===== RANSOM-NOTE LETTERING (the Persona 5 title look) ===== */
+.rw{display:inline-block;white-space:nowrap}
+.rn{
+  display:inline-block;padding:.02em .11em;margin:0 .018em;line-height:1.02;
+  -webkit-text-stroke:0;paint-order:normal;text-shadow:none;letter-spacing:0;
+  box-shadow:3px 3px 0 rgba(0,0,0,.55);
+}
+.r0{background:#000;color:#fff;transform:rotate(-4deg)}
+.r1{background:#fff;color:#000;transform:rotate(3deg) translateY(6%)}
+.r2{background:var(--red);color:#fff;transform:rotate(-2deg) translateY(-5%)}
+.r3{background:#fff;color:var(--red);transform:rotate(5deg) scale(1.08)}
+.r4{background:#000;color:var(--red);transform:rotate(2deg) translateY(4%)}
+.r5{background:#fff;color:#000;font-family:'Roboto Condensed',Arial,sans-serif;font-weight:900;font-style:italic;transform:rotate(-3deg) scale(.96)}
+/* keep tiles visible on every background */
+.hero .r2,.motto .r2{background:#000;color:#fff}
+.section-heading .rn,.footer-title .rn{outline:2px solid #fff;outline-offset:-2px}
+.contact-box .rn{outline:2px solid #000;outline-offset:-2px}
+.js .hero h1{font-size:clamp(54px,14.5vw,150px);line-height:1.02;-webkit-text-stroke:0;text-shadow:none}
+.js .hero h1 span{background:none;box-shadow:none;padding:0;margin:0;transform:none;text-shadow:none}
+.js .section-heading h2,.js .contact-box h2,.js .footer-title{text-shadow:none}
+.js .motto h2{-webkit-text-stroke:0;text-shadow:none}
+.js .contact-box h2{line-height:1.12}
+.js .motto h2{line-height:1.12}
+.js .section-heading h2 .rn{font-size:.82em}
+.js .footer-title .rn{font-size:.9em}
+
+
+/* ===== EVEN MORE PERSONA ===== */
+/* star cursor */
+body,a{cursor:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30' viewBox='0 0 100 100'%3E%3Cpolygon points='50,4 61,36 96,36 68,57 79,90 50,70 21,90 32,57 4,36 39,36' fill='%23ed0033' stroke='black' stroke-width='7'/%3E%3C/svg%3E") 15 15,auto}
+
+/* menu pointer on nav links */
+.nav-links a{position:relative}
+.nav-links a::before{
+  content:"";position:absolute;left:-2px;top:50%;border:9px solid transparent;
+  border-left:15px solid #fff;border-right:0;transform:translateY(-50%) scale(0);transition:.15s;
+}
+.nav-links a:hover::before{transform:translateY(-50%) scale(1);left:-14px}
+
+/* hero text becomes a dialogue box with a name tag */
+.hero p{margin-top:48px}
+.hero p::before{
+  content:"ABYAZ";position:absolute;top:-30px;left:18px;background:#fff;color:#000;
+  font-family:var(--d);font-size:22px;letter-spacing:3px;padding:0 18px;line-height:1.3;
+  transform:skew(-8deg);box-shadow:4px 4px 0 var(--red);
+}
+
+/* calendar date HUD */
+.p5-date{
+  position:absolute;top:28px;right:7%;z-index:3;text-align:center;transform:rotate(6deg);
+  animation:stamp .5s 1.2s cubic-bezier(.2,1.6,.4,1) both;
+}
+.p5-date:empty{display:none}
+.p5-date b{
+  display:block;background:#fff;color:#000;font-family:var(--d);font-weight:400;
+  font-size:clamp(40px,9vw,72px);line-height:1;padding:0 14px;box-shadow:6px 6px 0 var(--red);transform:skew(-10deg);
+}
+.p5-date i{
+  display:block;margin-top:8px;background:#000;color:var(--red);font-family:var(--d);font-style:normal;
+  letter-spacing:6px;font-size:26px;padding:0 10px;transform:skew(-10deg);
+}
+
+/* slash dividers between sections */
+#skills::before,#projects::before{
+  content:"";display:block;height:16px;margin-bottom:64px;
+  background:repeating-linear-gradient(115deg,var(--red) 0 22px,#fff 22px 44px);
+  clip-path:polygon(1.5% 0,100% 0,98.5% 100%,0 100%);
+}
+
+/* RANK UP badge on the maxed stat */
+.skill-card.max::before{
+  content:"RANK UP!";position:absolute;top:-22px;left:-14px;z-index:3;background:#fff;color:var(--red);
+  font-family:var(--d);font-size:26px;letter-spacing:3px;padding:0 16px;line-height:1.3;
+  transform:rotate(-8deg) skew(-8deg);box-shadow:4px 4px 0 #000;
+  animation:stamp .5s 1.2s both cubic-bezier(.2,1.6,.4,1);
+}
+
+/* reversed ticker above footer */
+.ticker.rev{background:#000;color:var(--red);border-top:5px solid var(--red);border-bottom:0}
+.ticker.rev .ticker-track{animation-direction:reverse}
+
+/* page-load screen wipe (black / red / white slabs) */
+.wipe{position:fixed;inset:0;z-index:9999;pointer-events:none;animation:gone .01s 1.7s forwards}
+.wipe i{position:absolute;inset:0;animation:wipe .65s cubic-bezier(.7,0,.2,1) forwards}
+.wipe i:nth-child(1){background:#000;clip-path:polygon(0 0,46% 0,26% 100%,0 100%);animation-delay:.35s;--y:-110%}
+.wipe i:nth-child(2){background:var(--red);clip-path:polygon(46% 0,76% 0,56% 100%,26% 100%);animation-delay:.45s;--y:110%}
+.wipe i:nth-child(3){background:#fff;clip-path:polygon(76% 0,100% 0,100% 100%,56% 100%);animation-delay:.55s;--y:-110%}
+@keyframes wipe{to{transform:translateY(var(--y))}}
+@keyframes gone{to{visibility:hidden}}
+
+/* ===== KEYFRAMES ===== */
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes ticker{to{transform:translateX(-50%)}}
+@keyframes slam{
+  0%{opacity:0;transform:rotate(-4deg) scale(2) translateX(-60px)}
+  100%{opacity:1;transform:rotate(-4deg) scale(1) translateX(0)}
+}
+@keyframes shake{
+  0%,92%,100%{transform:rotate(-4deg)}
+  94%{transform:rotate(-4.8deg) translate(-4px,2px)}
+  96%{transform:rotate(-3.4deg) translate(4px,-2px)}
+  98%{transform:rotate(-4.4deg) translate(-2px,0)}
+}
+@keyframes stamp{from{opacity:0;scale:2.2}to{opacity:1;scale:1}}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes jolt{
+  0%{translate:0 0}25%{translate:-5px 3px}50%{translate:5px -3px}75%{translate:-3px -2px}100%{translate:0 0}
+}
+@keyframes slashIn{from{translate:-40px 24px;scale:.94}to{translate:0 0;scale:1}}
+
+@supports (animation-timeline:view()){
+  .skill-card,.project-card{animation:slashIn linear both;animation-timeline:view();animation-range:entry 0% entry 40%}
+  .project-card:hover{animation:jolt .35s;animation-timeline:auto}
+}
+
+/* ===== MOBILE ===== */
+@media (max-width:700px){
+  nav{flex-direction:column;gap:14px}
+  .nav-links{flex-wrap:wrap;justify-content:center;gap:8px}
+  .nav-links a{font-size:18px;padding:2px 12px}
+  .hero{min-height:480px;padding:60px 7% 140px}
+  .hero::after{width:60%}
+  .hero-stamp{position:relative;right:auto;bottom:auto;margin-top:36px;font-size:24px;align-self:flex-start}
+  .hero{flex-direction:column;align-items:flex-start;justify-content:center}
+  .profile-box{flex-direction:column;text-align:center;padding:50px 20px 32px;gap:28px}
+  .profile-image{width:180px;height:210px}
+  .skills-grid,.projects-grid{grid-template-columns:1fr}
+  section{margin:80px 0}
+  .container{width:90%}
+  .project-number{font-size:80px}
+  .p5-date{top:16px;right:5%}
+  .p5-date i{font-size:20px;letter-spacing:4px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .wipe{display:none}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+
+<body>
+
+<div class="wipe" aria-hidden="true"><i></i><i></i><i></i></div>
+
+<nav>
+    <a href="#" class="logo">PHANTOM<span>ARCHIVE</span></a>
+    <div class="nav-links">
+        <a href="#profile">PROFILE</a>
+        <a href="#skills">STATS</a>
+        <a href="#projects">MISSIONS</a>
+        <a href="#contact">CONTACT</a>
+    </div>
+</nav>
+
+<div class="ticker" aria-hidden="true">
+    <div class="ticker-track"><span>TAKE YOUR TIME ★ PHANTOM ARCHIVE ★ TAKE YOUR TIME ★ PHANTOM ARCHIVE ★ TAKE YOUR TIME ★ PHANTOM ARCHIVE ★ TAKE YOUR TIME ★ PHANTOM ARCHIVE ★ TAKE YOUR TIME ★ PHANTOM ARCHIVE ★ TAKE YOUR TIME ★ PHANTOM ARCHIVE ★ TAKE YOUR TIME ★ PHANTOM ARCHIVE ★ TAKE YOUR TIME ★ PHANTOM ARCHIVE ★ </span><span>TAKE YOUR TIME ★ PHANTOM ARCHIVE ★ TAKE YOUR TIME ★ PHANTOM ARCHIVE ★ TAKE YOUR TIME ★ PHANTOM ARCHIVE ★ TAKE YOUR TIME ★ PHANTOM ARCHIVE ★ TAKE YOUR TIME ★ PHANTOM ARCHIVE ★ TAKE YOUR TIME ★ PHANTOM ARCHIVE ★ TAKE YOUR TIME ★ PHANTOM ARCHIVE ★ TAKE YOUR TIME ★ PHANTOM ARCHIVE ★ </span></div>
+</div>
+
+<header class="hero">
+    <div class="hero-content">
+        <div class="hero-label">PERSONA FILE // NO. 001</div>
+        <h1>PHANTOM<br><span>ARCHIVE</span></h1>
+        <p>
+            Every person has a story.
+            Some was stolen, some was recorded.
+            Welcome to the archive.
+        </p>
+    </div>
+    <div class="hero-stamp">TAKE YOUR HEART</div>
+    <div class="p5-date" id="p5date" aria-hidden="true"></div>
+</header>
+
+<div class="container">
+
+<section id="profile">
+    <div class="section-heading">
+        <span class="section-number">01</span>
+        <h2>Character Profile</h2>
+    </div>
+    <p class="section-description">Identification record of the archive owner.</p>
+
+    <div class="profile-box">
+        <img src="Abyaz.jpg" alt="Foto profil Abyaz" class="profile-image">
+        <div class="profile-info">
+            <h3>M. ABYAZ HANNAN ATHAYA</h3>
+            <p>
+                Halo! Saya Abyaz, seorang pelajar yang
+                tertarik dengan dunia teknologi dan
+                web development. Saat ini saya sedang
+                mempelajari HTML dan CSS untuk membuat
+                website yang menarik dan fungsional.
+                Saya senang mencoba hal baru dan terus
+                mengembangkan kemampuan saya.
+            </p>
+            <div class="profile-tag">STUDENT // THIEF</div>
+        </div>
+    </div>
+</section>
+
+<section id="skills">
+    <div class="section-heading">
+        <span class="section-number">02</span>
+        <h2>Character Stats</h2>
+    </div>
+    <p class="section-description">Academic abilities and current learning progress.</p>
+
+    <div class="skills-grid">
+        <div class="skill-card">
+            <span class="skill-index">STAT 01</span>
+            <h3>Matematika</h3>
+            <p>Memahami konsep matematika, melakukan perhitungan, dan menyelesaikan berbagai soal.</p>
+            <div class="progress"><div class="progress-fill" style="width:80%"></div></div>
+            <div class="skill-percent">80% - SAMPLE</div>
+        </div>
+
+        <div class="skill-card">
+            <span class="skill-index">STAT 02</span>
+            <h3>Bahasa Indonesia</h3>
+            <p>Memahami bacaan, menulis teks, dan menyampaikan pendapat dengan baik.</p>
+            <div class="progress"><div class="progress-fill" style="width:85%"></div></div>
+            <div class="skill-percent">85% - SAMPLE</div>
+        </div>
+
+        <div class="skill-card max">
+            <span class="skill-index">STAT 03</span>
+            <h3>Bahasa Inggris</h3>
+            <p>Simply Phenomenal</p>
+            <div class="progress"><div class="progress-fill" style="width:98%"></div></div>
+            <div class="skill-percent">98% - GOATED</div>
+        </div>
+
+        <div class="skill-card">
+            <span class="skill-index">STAT 04</span>
+            <h3>Informatika</h3>
+            <p>Mempelajari dasar komputer, algoritma, HTML, dan CSS.</p>
+            <div class="progress"><div class="progress-fill" style="width:90%"></div></div>
+            <div class="skill-percent">90% - SAMPLE</div>
+        </div>
+    </div>
+</section>
+
+<section id="projects">
+    <div class="section-heading">
+        <span class="section-number">03</span>
+        <h2>Mission Records</h2>
+    </div>
+    <p class="section-description">A collection of completed and ongoing missions.</p>
+
+    <div class="projects-grid">
+        <div class="project-card">
+            <div class="project-number">01.</div>
+            <div class="project-category">INFORMATICS</div>
+            <h3>Personal Portfolio</h3>
+            <p>Membuat website pribadi yang berisi profil, kemampuan akademik, karya, dan informasi kontak menggunakan HTML dan CSS.</p>
+            <a href="#" class="project-button">OPEN MISSION ↗</a>
+        </div>
+
+        <div class="project-card">
+            <div class="project-number">02.</div>
+            <div class="project-category">ART / MUSIC</div>
+            <h3>Art Show</h3>
+            <p>A Requiem for the Rich</p>
+            <a href="sbk.html" class="project-button">OPEN MISSION ↗</a>
+        </div>
+
+        <div class="project-card">
+            <div class="project-number">03.</div>
+            <div class="project-category">ENGLISH</div>
+            <h3>Roundezvous</h3>
+            <p>Mengumpulkan data kebiasaan belajar, menyajikannya dalam grafik, dan membuat kesimpulan sederhana.</p>
+            <a href="english.html" class="project-button">OPEN MISSION ↗</a>
+        </div>
+
+        <div class="project-card">
+            <div class="project-number">04.</div>
+            <div class="project-category">ELECTRONICS / TECHNOLOGY</div>
+            <h3>Arduino Experiments</h3>
+            <p>Mempelajari penggunaan Arduino, LED, sensor, dan komponen elektronik melalui berbagai simulasi.</p>
+            <a href="project.html" class="project-button">OPEN MISSION ↗</a>
+        </div>
+    </div>
+</section>
+
+<section class="motto">
+    <h2>NEVER STOP<br>REWRITING YOUR STORY.</h2>
+    <p>Still learning. Still exploring. This is only the beginning.</p>
+</section>
+
+</div>
+
+<section id="contact">
+    <div class="contact-box">
+        <h2>ESTABLISH CONTACT</h2>
+        <p>Terima kasih sudah mengunjungi personal archive saya. Mari terhubung dan berbagi ide bersama!</p>
+        <div class="contact-links">
+            <a href="https://wa.me/6281998904664">WHATSAPP</a>
+            <a href="https://www.instagram.com/axara010/">INSTAGRAM</a>
+            <a href="mailto:m.abyazhannan.a@gmail.com">EMAIL</a>
+        </div>
+    </div>
+</section>
+
+<div class="ticker rev" aria-hidden="true">
+    <div class="ticker-track"><span> 010 ★ HIPPO ★ 010 ★ HIPPO ★ 010 ★ HIPPO ★ 010 ★ HIPOO ★ 010 ★ HIPOO ★ 010 ★ HIPPO ★ </span><span>010 ★ HIPPO ★ 010 ★ HIPPO ★ 010 ★ HIPPO ★ 010 ★ HIPPO ★ 010 ★ HIPPO ★ 010 ★ HIPPO ★ </span></div>
+</div>
+
+<footer>
+    <div class="footer-title">PHANTOM ARCHIVE</div>
+    <p>END OF FILE // 001</p>
+    <p>© 2026 M. Abyaz Hannan Athaya</p>
+    <p>Created with HTML and CSS</p>
+</footer>
+
+
+<script>
+document.documentElement.classList.add('js');
+(function(){
+  var i = 0;
+  function build(text){
+    var frag = document.createDocumentFragment();
+    text.split(/(\s+)/).forEach(function(part){
+      if(!part) return;
+      if(/^\s+$/.test(part)){ frag.appendChild(document.createTextNode(' ')); return; }
+      var w = document.createElement('span'); w.className = 'rw'; w.setAttribute('aria-hidden','true');
+      part.split('').forEach(function(ch){
+        var l = document.createElement('span');
+        l.className = 'rn r' + (i++ % 6);
+        l.textContent = ch;
+        w.appendChild(l);
+      });
+      frag.appendChild(w);
+    });
+    return frag;
+  }
+  function walk(node){
+    Array.prototype.slice.call(node.childNodes).forEach(function(c){
+      if(c.nodeType === 3){ if(c.textContent.trim()) node.replaceChild(build(c.textContent), c); }
+      else if(c.nodeType === 1 && c.tagName !== 'BR'){ walk(c); }
+    });
+  }
+  document.querySelectorAll('.hero h1,.section-heading h2,.motto h2,.contact-box h2,.footer-title').forEach(function(el){
+    el.setAttribute('aria-label', el.textContent.replace(/\s+/g,' ').trim());
+    walk(el);
+  });
+})();
+</script>
+
+<script>
+(function(){
+  var el = document.getElementById('p5date'); if(!el) return;
+  var d = new Date(), w = ['SUN','MON','TUE','WED','THU','FRI','SAT'];
+  el.innerHTML = '<b>' + (d.getMonth()+1) + '/' + d.getDate() + '</b><i>' + w[d.getDay()] + '</i>';
+})();
+</script>
+</body>
+</html>
